@@ -77,6 +77,10 @@ Additional findings include Electronics leading category revenue, Beauty having 
 ├── powerbi/
 │   └── NovaCart_Ecommerce_Analytics.pbix
 ├── reports/                 # Exported analysis tables
+├── scripts/                 # Runnable Python exports of all three notebooks
+│   ├── 01_data_quality.py
+│   ├── 02_data_cleaning.py
+│   └── 03_exploratory_analysis.py
 ├── screenshots/             # Dashboard page previews
 ├── sql/
 │   ├── business_analysis.sql
@@ -103,7 +107,17 @@ Activate the environment (`.venv\Scripts\Activate.ps1` in PowerShell or `source 
 python -m pip install -r requirements.txt
 ```
 
-Run the notebooks in order, launching Jupyter from `notebooks/` because their paths are relative to that working directory:
+Run the converted Python scripts in order from the repository root:
+
+```bash
+python scripts/01_data_quality.py
+python scripts/02_data_cleaning.py
+python scripts/03_exploratory_analysis.py
+```
+
+The scripts preserve the notebook analysis, resolve data paths relative to the project, print table outputs in a normal terminal, show charts, and export the analysis CSVs. The original notebooks remain available for interactive exploration.
+
+To use the notebooks instead, launch Jupyter from `notebooks/`:
 
 ```bash
 cd notebooks
