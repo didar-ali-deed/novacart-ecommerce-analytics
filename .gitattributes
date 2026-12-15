@@ -1,3 +1,5 @@
-# Exclude interactive notebook files from GitHub's language percentage bar.
-# The notebooks remain committed and available for reading and execution.
-notebooks/*.ipynb linguist-vendored=true
+# Exclude the interactive notebooks from GitHub's language percentage bar.
+# These files remain in the repository and can still be opened and run normally.
+notebooks/01_data_quality.ipynb linguist-vendored
+notebooks/02_data_cleaning.ipynb linguist-vendored
+notebooks/03_exploratory_analysis.ipynb linguist-vendored
