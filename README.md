@@ -107,7 +107,19 @@ Activate the environment (`.venv\Scripts\Activate.ps1` in PowerShell or `source 
 python -m pip install -r requirements.txt
 ```
 
-Run the converted Python scripts in order from the repository root:
+Run the complete Python workflow from the repository root with one command:
+
+```bash
+python run_analysis.py
+```
+
+This executes the data-quality audit, cleaning and validation, and exploratory analysis in the correct order. It stops if a stage fails. To also rebuild the SQLite database after the analysis, run:
+
+```bash
+python run_analysis.py --include-sql
+```
+
+You can also run each stage separately:
 
 ```bash
 python scripts/01_data_quality.py
@@ -115,7 +127,7 @@ python scripts/02_data_cleaning.py
 python scripts/03_exploratory_analysis.py
 ```
 
-The scripts preserve the notebook analysis, resolve data paths relative to the project, print table outputs in a normal terminal, show charts, and export the analysis CSVs. The original notebooks remain available for interactive exploration.
+The scripts preserve the notebook analysis, resolve data paths relative to the project, print table outputs in a normal terminal, show charts, and export the analysis CSVs. The original notebooks remain available for interactive exploration. The root-level `run_analysis.py` provides a single entry point for running the Python workflow without opening Jupyter.
 
 To use the notebooks instead, launch Jupyter from `notebooks/`:
 
