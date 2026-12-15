@@ -127,7 +127,7 @@ python scripts/02_data_cleaning.py
 python scripts/03_exploratory_analysis.py
 ```
 
-The scripts preserve the notebook analysis, resolve data paths relative to the project, print table outputs in a normal terminal, show charts, and export the analysis CSVs. The original notebooks remain available for interactive exploration. The root-level `run_analysis.py` provides a single entry point for running the Python workflow without opening Jupyter.
+The scripts preserve the notebook analysis, resolve data paths relative to the project, print table outputs in a normal terminal, show charts, and export the analysis CSVs. The original notebooks remain available for interactive exploration. They are excluded from GitHub's language percentage calculation through `.gitattributes`; the runnable Python equivalents are maintained in `scripts/`. The root-level `run_analysis.py` provides a single entry point for running the Python workflow without opening Jupyter.
 
 To use the notebooks instead, launch Jupyter from `notebooks/`:
 
